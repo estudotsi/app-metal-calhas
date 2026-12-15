@@ -16,8 +16,8 @@ Passo a passo para gerar o APK assinado do app Metal Calhas e entregar aos monta
 Em `android/app/build.gradle`, dentro de `defaultConfig`:
 
 ```gradle
-versionCode 18        // sempre +1 em relação à versão anterior (número inteiro)
-versionName "1.5.0"   // versão que aparece para o usuário
+versionCode 19        // sempre +1 em relação à versão anterior (número inteiro)
+versionName "1.6.0"   // versão que aparece para o usuário
 ```
 
 - `versionCode` **tem que aumentar** a cada entrega. Se não aumentar, o Android recusa a atualização.
@@ -52,14 +52,33 @@ cat android/app/build/outputs/apk/release/output-metadata.json   # versionCode /
 Se possível, instale primeiro num celular de teste por cima da versão anterior, sem desinstalar.
 Assim você confirma que a atualização é aceita e que o login continua funcionando.
 
-## 4. Distribuir
+## 4. Distribuir (atualização pelo próprio app, a partir da 1.6.0)
 
-A distribuição é feita pelo **Firebase App Distribution**: console do Firebase → App Distribution → Versões.
+No sistema web, entre como Admin e abra **Gerenciamento → App Android**:
 
-- Arraste o `app-release.apk` (ou clique em **Procurar**) para criar a nova versão. Escreva nas notas o que mudou.
-- Os testadores convidados recebem o aviso. Peça para cada um abrir o convite ou o app App Tester e tocar em **Atualizar**.
-  Confira na coluna "Download concluído" quem já baixou; quem não baixou continua na versão antiga.
-- **Não desinstale** a versão antiga no celular, para não perder o login salvo.
+1. Em **Publicar nova versão**, escolha o `app-release.apk` e escreva as notas. Elas aparecem no aviso do app.
+2. Marque **Obrigatória** só quando quem estiver na versão anterior não puder continuar usando o app,
+   por exemplo quando o backend mudou de um jeito que a versão velha quebra.
+3. Clique em **Publicar**. A versão é lida do próprio APK. O backend recusa APK de outro app ou mais antigo que o publicado.
+
+O que acontece nos celulares:
+
+- Ao abrir o app, ou ao voltar para ele depois de 30 minutos, aparece **"Nova versão disponível"**.
+  A pessoa toca em **Atualizar agora**: o app baixa o APK com barra de progresso e abre o instalador do Android.
+  Aí ela toca em **Atualizar**. O Android sempre pede essa confirmação; não existe instalação silenciosa fora da Play Store.
+- Na primeira vez, o Android pede para **permitir que o Metal Calhas instale apps**. A pessoa permite, volta e toca em Atualizar agora de novo.
+- Se a versão for opcional, dá para tocar em **Depois**. O aviso volta na próxima abertura do app.
+- Se for obrigatória, o aviso não fecha até atualizar.
+- **Não desinstale** a versão antiga, para não perder o login salvo.
+
+O APK fica no servidor em `{StorageServiceSettings:Path}/app-android/`: só a versão mais recente, mais o `versao.json`.
+Os endpoints públicos são `GET api/mobile/app/versao` e `GET api/mobile/app/apk`.
+
+### Quem ainda está numa versão anterior à 1.6.0
+
+Essas versões não têm o aviso. Elas precisam ser atualizadas **uma última vez** pelo Firebase App Distribution
+(console do Firebase → App Distribution → Versões → enviar o APK e **adicionar os testadores ou o grupo**)
+ou mandando o APK direto para a pessoa. Daí em diante, as atualizações chegam pelo próprio app.
 
 ## 5. Registrar
 
@@ -69,5 +88,6 @@ Faça commit da mudança de versão junto com as mudanças da entrega e anote ab
 
 | Versão | versionCode | Data       | O que mudou |
 |--------|-------------|------------|-------------|
+| 1.6.0  | 19          | 14/12/2026 | Atualização pelo próprio app: aviso de nova versão, download e instalador; versão obrigatória bloqueia o uso. |
 | 1.5.0  | 18          | 14/12/2026 | Condomínio, quadra e lote no endereço: aparecem nas listas de atendimentos, agendamentos e concluídos, e podem ser editados nas telas de alterar. |
 | 1.4.9  | 17          | 04/10/2026 | (versão anterior) |

@@ -1,3 +1,65 @@
 <ion-app>
   <ion-router-outlet />
+
+  @if (atualizacao.visivel() && atualizacao.disponivel(); as versao) {
+    <div class="update-backdrop" role="dialog" aria-modal="true" aria-labelledby="update-title">
+      <section class="update-card">
+        <p class="update-eyebrow">
+          {{ atualizacao.obrigatoria() ? 'Atualização obrigatória' : 'Atualização disponível' }}
+        </p>
+        <h2 id="update-title">Nova versão {{ versao.versionName }}</h2>
+        <p class="update-current">
+          Instalada: {{ atualizacao.versaoInstalada()?.versionName }} · Download de
+          {{ formatarTamanho(versao.tamanhoBytes) }}
+        </p>
+
+        @if (versao.notas) {
+          <p class="update-notes">{{ versao.notas }}</p>
+        }
+
+        @if (atualizacao.obrigatoria()) {
+          <p class="update-warning">Esta versão do app não é mais aceita. Atualize para continuar.</p>
+        }
+
+        @if (atualizacao.baixando()) {
+          <div class="update-progress" aria-live="polite">
+            <div class="update-progress-bar" [style.width.%]="atualizacao.percentual()"></div>
+          </div>
+          <p class="update-progress-label">Baixando... {{ atualizacao.percentual() }}%</p>
+        }
+
+        @if (atualizacao.erro()) {
+          <p class="update-error">{{ atualizacao.erro() }}</p>
+        }
+
+        <div class="update-actions">
+          @if (!atualizacao.obrigatoria()) {
+            <button
+              type="button"
+              class="update-later"
+              [disabled]="atualizacao.baixando()"
+              (click)="atualizacao.adiar()"
+            >
+              Depois
+            </button>
+          }
+          <button
+            type="button"
+            class="update-now"
+            [disabled]="atualizacao.baixando()"
+            (click)="atualizacao.atualizar()"
+          >
+            @if (atualizacao.baixando()) {
+              <ion-spinner name="crescent" />
+            }
+            Atualizar agora
+          </button>
+        </div>
+
+        <p class="update-hint">
+          O Android vai pedir para confirmar: toque em <strong>Atualizar</strong>.
+        </p>
+      </section>
+    </div>
+  }
 </ion-app>
