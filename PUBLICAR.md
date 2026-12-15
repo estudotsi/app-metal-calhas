@@ -16,8 +16,8 @@ Passo a passo para gerar o APK assinado do app Metal Calhas e entregar aos monta
 Em `android/app/build.gradle`, dentro de `defaultConfig`:
 
 ```gradle
-versionCode 19        // sempre +1 em relação à versão anterior (número inteiro)
-versionName "1.6.0"   // versão que aparece para o usuário
+versionCode 20        // sempre +1 em relação à versão anterior (número inteiro)
+versionName "1.6.1"   // versão que aparece para o usuário
 ```
 
 - `versionCode` **tem que aumentar** a cada entrega. Se não aumentar, o Android recusa a atualização.
@@ -88,6 +88,7 @@ Faça commit da mudança de versão junto com as mudanças da entrega e anote ab
 
 | Versão | versionCode | Data       | O que mudou |
 |--------|-------------|------------|-------------|
+| 1.6.1  | 20          | 14/12/2026 | Versão de teste da atualização pelo próprio app (sem mudanças de tela). |
 | 1.6.0  | 19          | 14/12/2026 | Atualização pelo próprio app: aviso de nova versão, download e instalador; versão obrigatória bloqueia o uso. |
 | 1.5.0  | 18          | 14/12/2026 | Condomínio, quadra e lote no endereço: aparecem nas listas de atendimentos, agendamentos e concluídos, e podem ser editados nas telas de alterar. |
 | 1.4.9  | 17          | 04/10/2026 | (versão anterior) |
