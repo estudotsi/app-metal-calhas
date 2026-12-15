@@ -54,9 +54,12 @@ Assim você confirma que a atualização é aceita e que o login continua funcio
 
 ## 4. Distribuir
 
-- Renomeie o arquivo com a versão, por exemplo `metal-calhas-1.5.0.apk`, e envie aos usuários.
-- No celular: abrir o arquivo, permitir "instalar apps desconhecidos" se o Android pedir, e tocar em **Atualizar**.
-  **Não desinstale** a versão antiga, para não perder o login salvo.
+A distribuição é feita pelo **Firebase App Distribution**: console do Firebase → App Distribution → Versões.
+
+- Arraste o `app-release.apk` (ou clique em **Procurar**) para criar a nova versão. Escreva nas notas o que mudou.
+- Os testadores convidados recebem o aviso. Peça para cada um abrir o convite ou o app App Tester e tocar em **Atualizar**.
+  Confira na coluna "Download concluído" quem já baixou; quem não baixou continua na versão antiga.
+- **Não desinstale** a versão antiga no celular, para não perder o login salvo.
 
 ## 5. Registrar
 
