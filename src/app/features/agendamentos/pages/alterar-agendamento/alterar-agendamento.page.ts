@@ -167,6 +167,18 @@ export class AlterarAgendamentoPage implements OnInit, OnDestroy {
       nonNullable: true,
       validators: [Validators.required, Validators.pattern(/\S/), Validators.maxLength(2)],
     }),
+    condominio: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(150)],
+    }),
+    quadra: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(20)],
+    }),
+    lote: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(20)],
+    }),
     observacao: new FormControl('', {
       nonNullable: true,
       validators: [Validators.maxLength(1000)],
@@ -525,6 +537,9 @@ export class AlterarAgendamentoPage implements OnInit, OnDestroy {
       bairro: agendamento.bairro ?? '',
       cidade: agendamento.cidade ?? '',
       uf: agendamento.uf ?? '',
+      condominio: agendamento.condominio ?? '',
+      quadra: agendamento.quadra ?? '',
+      lote: agendamento.lote ?? '',
       observacao: agendamento.observacao ?? '',
     });
 
@@ -545,6 +560,9 @@ export class AlterarAgendamentoPage implements OnInit, OnDestroy {
       bairro: this.opcional(valor.bairro),
       cidade: this.opcional(valor.cidade),
       uf: this.opcional(valor.uf)?.toUpperCase() ?? null,
+      condominio: this.opcional(valor.condominio),
+      quadra: this.opcional(valor.quadra),
+      lote: this.opcional(valor.lote),
       googlePlaceId: null,
       observacao: this.opcional(valor.observacao),
     };

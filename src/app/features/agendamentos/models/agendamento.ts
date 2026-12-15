@@ -10,6 +10,9 @@ export interface Agendamento {
   bairro?: string | null;
   cidade?: string | null;
   uf?: string | null;
+  condominio?: string | null;
+  quadra?: string | null;
+  lote?: string | null;
   googlePlaceId?: string | null;
   observacao?: string | null;
   dataAgendamento?: string | null;
@@ -49,6 +52,9 @@ export interface AlterarAgendamentoRequest {
   bairro: string | null;
   cidade: string | null;
   uf: string | null;
+  condominio: string | null;
+  quadra: string | null;
+  lote: string | null;
   googlePlaceId: string | null;
   observacao: string | null;
   dataAgendamento: string | null;

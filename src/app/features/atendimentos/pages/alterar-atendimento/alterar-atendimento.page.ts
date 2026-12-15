@@ -146,6 +146,18 @@ export class AlterarAtendimentoPage implements OnInit, OnDestroy {
       nonNullable: true,
       validators: [Validators.maxLength(2)],
     }),
+    condominio: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(150)],
+    }),
+    quadra: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(20)],
+    }),
+    lote: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(20)],
+    }),
     observacao: new FormControl('', {
       nonNullable: true,
       validators: [Validators.maxLength(1000)],
@@ -465,6 +477,9 @@ export class AlterarAtendimentoPage implements OnInit, OnDestroy {
       bairro: atendimento.bairro ?? '',
       cidade: atendimento.cidade ?? '',
       uf: atendimento.uf ?? '',
+      condominio: atendimento.condominio ?? '',
+      quadra: atendimento.quadra ?? '',
+      lote: atendimento.lote ?? '',
       observacao: atendimento.observacao ?? '',
     });
 
@@ -489,6 +504,9 @@ export class AlterarAtendimentoPage implements OnInit, OnDestroy {
       bairro: this.opcional(valor.bairro),
       cidade: this.opcional(valor.cidade),
       uf: this.opcional(valor.uf)?.toUpperCase() ?? null,
+      condominio: this.opcional(valor.condominio),
+      quadra: this.opcional(valor.quadra),
+      lote: this.opcional(valor.lote),
       observacao: this.opcional(valor.observacao),
     };
   }

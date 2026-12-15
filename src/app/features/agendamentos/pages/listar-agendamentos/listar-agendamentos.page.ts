@@ -32,6 +32,7 @@ import {
 import { finalize } from 'rxjs';
 import { AuthService } from '../../../../core/services/auth.service';
 import { Agendamento, AgendamentosPagina, SituacaoAgendamento } from '../../models/agendamento';
+import { formatarCondominioEndereco } from '../../../../core/utils/condominio-endereco';
 import { AgendamentosService } from '../../services/agendamentos.service';
 import { FotoAgendamentoService } from '../../services/foto-agendamento.service';
 import { VideoAgendamentoService } from '../../services/video-agendamento.service';
@@ -187,7 +188,9 @@ export class ListarAgendamentosPage {
   formatarEndereco(agendamento: Agendamento): string {
     const endereco = [agendamento.logradouro, agendamento.numero].filter(Boolean).join(', ');
     const localidade = [agendamento.bairro, agendamento.cidade].filter(Boolean).join(' · ');
-    return [endereco, localidade].filter(Boolean).join(' — ');
+    return [endereco, localidade, formatarCondominioEndereco(agendamento)]
+      .filter(Boolean)
+      .join(' — ');
   }
 
   urlGoogleMaps(agendamento: Agendamento): string {

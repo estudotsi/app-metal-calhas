@@ -27,6 +27,7 @@ import {
   AtendimentoFinalizado,
   AtendimentosFinalizadosPagina,
 } from '../../models/atendimento-finalizado';
+import { formatarCondominioEndereco } from '../../../../core/utils/condominio-endereco';
 import { AtendimentosFinalizadosService } from '../../services/atendimentos-finalizados.service';
 
 const EMPTY_PAGE: AtendimentosFinalizadosPagina = {
@@ -137,7 +138,9 @@ export class ListarAtendimentosFinalizadosPage {
   formatarEndereco(atendimento: AtendimentoFinalizado): string {
     const endereco = [atendimento.logradouro, atendimento.numero].filter(Boolean).join(', ');
     const localidade = [atendimento.bairro, atendimento.cidade].filter(Boolean).join(' · ');
-    return [endereco, localidade].filter(Boolean).join(' — ');
+    return [endereco, localidade, formatarCondominioEndereco(atendimento)]
+      .filter(Boolean)
+      .join(' — ');
   }
 
   formatarMontadores(atendimento: AtendimentoFinalizado): string {

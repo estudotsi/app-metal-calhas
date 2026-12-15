@@ -124,6 +124,21 @@
           </label>
 
           <label class="field full">
+            <span>Condomínio</span>
+            <input type="text" formControlName="condominio" maxlength="150" />
+          </label>
+
+          <label class="field">
+            <span>Quadra</span>
+            <input type="text" formControlName="quadra" maxlength="20" />
+          </label>
+
+          <label class="field">
+            <span>Lote</span>
+            <input type="text" formControlName="lote" maxlength="20" />
+          </label>
+
+          <label class="field full">
             <span>Observação</span>
             <textarea formControlName="observacao" rows="5" maxlength="1000"></textarea>
             <small class="counter">{{ form.controls.observacao.value.length }}/1000</small>

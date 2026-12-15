@@ -28,6 +28,7 @@ import {
   ArquivoAtendimento,
   AtendimentoDetalhe,
 } from '../../../atendimentos/models/atendimento';
+import { formatarCondominioEndereco } from '../../../../core/utils/condominio-endereco';
 import { AtendimentosFinalizadosService } from '../../services/atendimentos-finalizados.service';
 import { ZoomImagemDirective } from '../../../../shared/directives/zoom-imagem.directive';
 
@@ -173,7 +174,9 @@ export class VisualizarAtendimentoFinalizadoPage implements OnInit, OnDestroy {
   formatarEndereco(atendimento: AtendimentoDetalhe): string {
     const endereco = [atendimento.logradouro, atendimento.numero].filter(Boolean).join(', ');
     const cidadeUf = [atendimento.cidade, atendimento.uf].filter(Boolean).join(' - ');
-    return [endereco, atendimento.bairro, cidadeUf].filter(Boolean).join(' · ');
+    return [endereco, atendimento.bairro, cidadeUf, formatarCondominioEndereco(atendimento)]
+      .filter(Boolean)
+      .join(' · ');
   }
 
   private carregar(): void {

@@ -45,6 +45,7 @@ import {
 import { AtendimentosService } from '../../services/atendimentos.service';
 import { FotoAtendimentoService } from '../../services/foto-atendimento.service';
 import { VideoAtendimentoService } from '../../services/video-atendimento.service';
+import { formatarCondominioEndereco } from '../../../../core/utils/condominio-endereco';
 
 const EMPTY_PAGE: AtendimentosPagina = {
   data: [],
@@ -218,7 +219,9 @@ export class ListarAtendimentosPage implements OnDestroy {
   formatarEndereco(atendimento: Atendimento): string {
     const endereco = [atendimento.logradouro, atendimento.numero].filter(Boolean).join(', ');
     const localidade = [atendimento.bairro, atendimento.cidade].filter(Boolean).join(' · ');
-    return [endereco, localidade].filter(Boolean).join(' — ');
+    return [endereco, localidade, formatarCondominioEndereco(atendimento)]
+      .filter(Boolean)
+      .join(' — ');
   }
 
   urlGoogleMaps(atendimento: Atendimento): string {

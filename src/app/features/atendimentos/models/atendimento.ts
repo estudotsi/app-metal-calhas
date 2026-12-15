@@ -8,6 +8,9 @@ export interface Atendimento {
   bairro?: string | null;
   cidade?: string | null;
   uf?: string | null;
+  condominio?: string | null;
+  quadra?: string | null;
+  lote?: string | null;
   observacao?: string | null;
   retorno: boolean;
   dataAgendamento?: string | null;
@@ -40,6 +43,9 @@ export interface AlterarAtendimentoRequest {
   bairro: string | null;
   cidade: string | null;
   uf: string | null;
+  condominio: string | null;
+  quadra: string | null;
+  lote: string | null;
   observacao: string | null;
   dataAgendamento: string | null;
   horaAgendamento: string | null;
